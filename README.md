@@ -29,6 +29,21 @@ docker run --rm palmer-penguins-etl python -m unittest discover -s tests -v
 
 ![Palmer Penguins ETL architecture](assets/palmer-penguins-architecture.png)
 
+## Extra Credit Run Metrics
+
+After building the image, run this pipeline:
+
+```bash
+mkdir -p output
+docker run --rm -v "$PWD/output:/app/output" palmer-penguins-etl
+```
+This was the output from my run:
+
+```text
+Read 344 records, rejected 2, wrote 5 summary rows to output/penguin_summary.csv in 0.002 seconds.
+```
+Each summary row represents one species-and-island group. Elapsed time may vary between runs.
+
 ## Credits and licensing
 
 Data comes from [Palmer Penguins](https://allisonhorst.github.io/palmerpenguins/) by Allison Horst, Alison Hill, and Kristen Gorman. The dataset is available under CC0. The [CSV](https://raw.githubusercontent.com/allisonhorst/palmerpenguins/main/inst/extdata/penguins.csv) is bundled for reproducibility.
