@@ -1,0 +1,12 @@
+flowchart TD
+    subgraph container["Docker container"]
+        source["Bundled data/penguins.csv"]
+        extract["Extract · read CSV records"]
+        transform["Transform · validate mass, convert to kg, group and average"]
+        load["Load · write summary CSV"]
+    end
+    host["Host output/penguin_summary.csv · persists after exit"]
+    source -->|CSV| extract
+    extract -->|Raw records| transform
+    transform -->|Summary rows| load
+    load -->|CSV via bind mount| host
